@@ -193,7 +193,7 @@ export default function DashboardCliente() {
         </Grid>
 
         <Grid size={12}>
-          <Seccion titulo="Pagos recientes" sinRelleno>
+          <Seccion titulo="Pagos recientes" accion={<Button component={RouterLink} to="/mis-pagos" size="small">Ver todos</Button>} sinRelleno>
             {data.pagos_recientes.length === 0 ? (
               <Box sx={{ px: 2.5 }}><Vacio>No hay pagos registrados.</Vacio></Box>
             ) : (

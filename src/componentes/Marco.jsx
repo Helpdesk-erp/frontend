@@ -5,8 +5,10 @@ import {
   Menu, MenuItem, Stack, Toolbar, Tooltip, Typography,
 } from '@mui/material'
 import BadgeIcon from '@mui/icons-material/BadgeOutlined'
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesomeOutlined'
 import BusinessIcon from '@mui/icons-material/BusinessOutlined'
 import ConfirmationNumberIcon from '@mui/icons-material/ConfirmationNumberOutlined'
+import KeyIcon from '@mui/icons-material/KeyOutlined'
 import LogoutIcon from '@mui/icons-material/LogoutOutlined'
 import ManageAccountsIcon from '@mui/icons-material/ManageAccountsOutlined'
 import MenuBookIcon from '@mui/icons-material/MenuBookOutlined'
@@ -17,6 +19,7 @@ import SpaceDashboardIcon from '@mui/icons-material/SpaceDashboardOutlined'
 import SupportAgentIcon from '@mui/icons-material/SupportAgentOutlined'
 import { NOMBRE_ROL, RUTA_POR_ROL, tienePermiso, useSesion } from '../auth/sesion.js'
 import BotonTema from './BotonTema.jsx'
+import DialogoCambiarClave from './DialogoCambiarClave.jsx'
 import { CargandoDashboard } from './Cargando.jsx'
 
 const ANCHO_MENU = 248
@@ -30,6 +33,7 @@ export default function Marco() {
   const { usuario, logout } = useSesion()
   const [menuMovil, setMenuMovil] = useState(false)
   const [anclaCuenta, setAnclaCuenta] = useState(null)
+  const [cambiandoClave, setCambiandoClave] = useState(false)
 
   // Solo se muestran las opciones que el rol puede usar
   const propios = usuario.rol === 'cliente' || usuario.rol === 'agente_soporte'
@@ -50,11 +54,17 @@ export default function Marco() {
     tienePermiso(usuario, ['pagos:registrar', 'pagos:ver']) && {
       texto: 'Pagos', icono: <PaymentsIcon />, ruta: '/pagos',
     },
+    usuario.rol === 'cliente' && {
+      texto: 'Mis pagos', icono: <PaymentsIcon />, ruta: '/mis-pagos',
+    },
     tienePermiso(usuario, ['capacitaciones:gestionar', 'capacitaciones:dictar', 'capacitaciones:inscribirse']) && {
       texto: 'Capacitaciones', icono: <SchoolIcon />, ruta: '/capacitaciones',
     },
     tienePermiso(usuario, 'conocimiento:buscar') && {
       texto: 'Base de conocimiento', icono: <MenuBookIcon />, ruta: '/conocimiento',
+    },
+    tienePermiso(usuario, 'conocimiento:buscar') && {
+      texto: 'Asistente', icono: <AutoAwesomeIcon />, ruta: '/asistente',
     },
   ].filter(Boolean)
 
@@ -113,6 +123,10 @@ export default function Marco() {
               <Typography variant="caption" sx={{ color: 'text.secondary' }}>{usuario.correo}</Typography>
             </Box>
             <Divider />
+            <MenuItem onClick={() => { setAnclaCuenta(null); setCambiandoClave(true) }}>
+              <ListItemIcon><KeyIcon fontSize="small" /></ListItemIcon>
+              Cambiar contraseña
+            </MenuItem>
             <MenuItem onClick={logout}>
               <ListItemIcon><LogoutIcon fontSize="small" /></ListItemIcon>
               Cerrar sesión
@@ -120,6 +134,7 @@ export default function Marco() {
           </Menu>
         </Toolbar>
       </AppBar>
+      <DialogoCambiarClave abierto={cambiandoClave} onCerrar={() => setCambiandoClave(false)} />
 
       <Box component="nav" sx={{ width: { md: ANCHO_MENU }, flexShrink: { md: 0 } }}>
         <Drawer

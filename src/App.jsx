@@ -4,10 +4,13 @@ import RutaProtegida, { SoloInvitado } from './auth/RutaProtegida.jsx'
 import { RUTA_POR_ROL, useSesion } from './auth/sesion.js'
 import Marco from './componentes/Marco.jsx'
 import Login from './paginas/Login.jsx'
+import Recuperar from './paginas/Recuperar.jsx'
 import Registro from './paginas/Registro.jsx'
+import Restablecer from './paginas/Restablecer.jsx'
 
 // Las pantallas internas se descargan cuando se abren; así el login no carga la librería de gráficos
 const Conocimiento = lazy(() => import('./paginas/Conocimiento.jsx'))
+const Asistente = lazy(() => import('./paginas/Asistente.jsx'))
 const DashboardAdministrador = lazy(() => import('./paginas/dashboards/Administrador.jsx'))
 const DashboardAgente = lazy(() => import('./paginas/dashboards/Agente.jsx'))
 const DashboardAuditor = lazy(() => import('./paginas/dashboards/Auditor.jsx'))
@@ -23,6 +26,7 @@ const Clientes = lazy(() => import('./paginas/clientes/Clientes.jsx'))
 const NuevoCliente = lazy(() => import('./paginas/clientes/NuevoCliente.jsx'))
 const DetalleCliente = lazy(() => import('./paginas/clientes/DetalleCliente.jsx'))
 const Pagos = lazy(() => import('./paginas/pagos/Pagos.jsx'))
+const MisPagos = lazy(() => import('./paginas/pagos/MisPagos.jsx'))
 const Capacitaciones = lazy(() => import('./paginas/capacitaciones/Capacitaciones.jsx'))
 const NuevaCapacitacion = lazy(() => import('./paginas/capacitaciones/NuevaCapacitacion.jsx'))
 const DetalleCapacitacion = lazy(() => import('./paginas/capacitaciones/DetalleCapacitacion.jsx'))
@@ -46,6 +50,8 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<SoloInvitado><Login /></SoloInvitado>} />
       <Route path="/registro" element={<SoloInvitado><Registro /></SoloInvitado>} />
+      <Route path="/recuperar" element={<SoloInvitado><Recuperar /></SoloInvitado>} />
+      <Route path="/restablecer" element={<SoloInvitado><Restablecer /></SoloInvitado>} />
 
       {/* Pantallas internas: todas exigen sesión y comparten el marco con el menú */}
       <Route element={<RutaProtegida><Marco /></RutaProtegida>}>
@@ -60,6 +66,7 @@ export default function App() {
         <Route path="tickets/:id" element={<Con permiso={VER_TICKETS}><DetalleTicket /></Con>} />
 
         <Route path="conocimiento" element={<Con permiso="conocimiento:buscar"><Conocimiento /></Con>} />
+        <Route path="asistente" element={<Con permiso="conocimiento:buscar"><Asistente /></Con>} />
         <Route path="conocimiento/nuevo/:ticketId" element={<Con permiso="conocimiento:crear"><NuevoArticulo /></Con>} />
 
         <Route path="usuarios" element={<Con permiso="usuarios:gestionar"><Usuarios /></Con>} />
@@ -72,6 +79,7 @@ export default function App() {
         <Route path="clientes/:id" element={<Con permiso={VER_CLIENTES}><DetalleCliente /></Con>} />
 
         <Route path="pagos" element={<Con permiso={['pagos:registrar', 'pagos:ver']}><Pagos /></Con>} />
+        <Route path="mis-pagos" element={<Con rol="cliente"><MisPagos /></Con>} />
 
         <Route path="capacitaciones" element={<Con permiso={CAPACITACIONES}><Capacitaciones /></Con>} />
         <Route path="capacitaciones/nueva" element={<Con permiso="capacitaciones:gestionar"><NuevaCapacitacion /></Con>} />

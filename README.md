@@ -41,16 +41,19 @@ No suba un `package-lock.json`. Si alguien corre `npm install` por error, el `.g
 |---|---|
 | `api/` | `cliente.js`: hace las peticiones, agrega el token y convierte los errores del backend en `ErrorApi` |
 | `auth/` | Sesión del usuario (contexto de React) y las rutas protegidas por rol o permiso |
-| `componentes/` | Piezas que comparten las pantallas: marco con el menú, tablas de tickets, gráfico de barras, buscador de la base de conocimiento, diálogos de confirmación, de pago y de contraseña temporal |
-| `paginas/` | Login, registro y un dashboard por rol en `dashboards/`. Cada módulo en su carpeta: `tickets/`, `clientes/`, `empleados/`, `usuarios/`, `pagos/`, `capacitaciones/`, `conocimiento/` |
+| `componentes/` | Piezas que comparten las pantallas: marco con el menú, tablas de tickets, gráfico de barras, buscador de la base de conocimiento, diálogos de confirmación, de pago, de contraseña temporal y de cambio de contraseña |
+| `paginas/` | Login, registro, recuperación de contraseña, el asistente y un dashboard por rol en `dashboards/`. Cada módulo en su carpeta: `tickets/`, `clientes/`, `empleados/`, `usuarios/`, `pagos/`, `capacitaciones/`, `conocimiento/` |
 | `utilidades/` | Formato de fechas y pesos en español, etiquetas de los estados, reglas de los formularios y avisos |
 
 ## Pantallas por rol
 
-El menú lateral solo muestra lo que el rol puede usar, según los permisos de la colección `roles`.
+El menú lateral solo muestra lo que el rol puede usar, según los permisos de la colección `roles`. El menú de la cuenta (las iniciales arriba a la derecha) tiene **Cambiar contraseña** para todos los roles; sirve para dejar la contraseña temporal que llega por correo.
 
 | Ruta | Rol | Qué se hace |
 |---|---|---|
+| `/recuperar` | Sin sesión | Pedir el enlace para crear una contraseña nueva. Se llega desde «¿Olvidó su contraseña?» del login |
+| `/restablecer#token` | Sin sesión | La página del enlace del correo. Revisa que el enlace siga vigente, quita el token de la barra de direcciones y pide la contraseña nueva |
+| `/asistente` | Todos | Chat con el asistente con IA. Responde con la base de conocimiento, muestra los artículos que usó y, si es un cliente y no hay solución, ofrece abrir un ticket |
 | `/tickets` | Todos | Cliente: todos sus tickets. Agente: los asignados. Administrador y auditor: todos, con filtros |
 | `/tickets/nuevo` | Cliente | Formulario dinámico: los datos técnicos salen de `campos_ticket` del paquete |
 | `/tickets/:id` | Todos | Detalle e historial. Cliente: editar, eliminar, confirmar y cerrar. Administrador: asignar. Agente: atender, escribir la solución y resolver |
@@ -59,13 +62,14 @@ El menú lateral solo muestra lo que el rol puede usar, según los permisos de l
 | `/empleados`, `/empleados/nuevo`, `/empleados/:id` | Administrador | Registrar, editar contrato y retirar |
 | `/usuarios` | Administrador | Cuentas de empleados, cambiar correo, rol y estado, marcar credenciales enviadas |
 | `/pagos` | Administrador (auditor en solo lectura) | Historial y registro de pagos aprobados o rechazados |
+| `/mis-pagos` | Cliente | Historial completo de sus pagos con el total pagado (RF-36) |
 | `/capacitaciones` | Administrador, agente y cliente | Programar y cancelar; registrar asistencia; inscribirse |
 
 ## Librerías
 
 | Librería | Para qué |
 |---|---|
-| React Router 7 | Rutas: `/login`, `/registro`, un dashboard por rol y las pantallas de la tabla anterior |
+| React Router 7 | Rutas: `/login`, `/registro`, `/recuperar`, `/restablecer`, un dashboard por rol y las pantallas de la tabla anterior |
 | TanStack Query | Peticiones con caché. Los dashboards se actualizan solos cada 30 segundos |
 | React Hook Form | Formularios con validación por campo. Los errores del backend llegan al campo con `setError` |
 | Material UI y MUI X Charts | Componentes adaptables a celular y gráficos de barras |

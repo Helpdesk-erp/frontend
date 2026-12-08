@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Alert, Box, Button, Divider, Grid, MenuItem, Skeleton, Stack, Typography } from '@mui/material'
+import { Alert, Box, Button, Divider, Grid, Link, MenuItem, Skeleton, Stack, Typography } from '@mui/material'
 import { api } from '../../api/cliente.js'
 import { CargandoDashboard, ErrorCarga } from '../../componentes/Cargando.jsx'
 import CampoTexto from '../../componentes/CampoTexto.jsx'
@@ -136,6 +136,10 @@ export default function NuevoTicket() {
       ) : (
         <Box component="form" noValidate onSubmit={handleSubmit(enviar)}>
           <Stack spacing={3}>
+            <Alert severity="info">
+              ¿Ya lo intentó con el <Link component={RouterLink} to="/asistente">asistente</Link>? Responde al momento con
+              las soluciones que soporte ya documentó, y si no sirve puede volver aquí a abrir el ticket.
+            </Alert>
             {errorServidor && <Alert severity="error">{errorServidor}</Alert>}
 
             <Seccion titulo="El problema">

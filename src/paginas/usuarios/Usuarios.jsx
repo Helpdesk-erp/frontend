@@ -234,7 +234,7 @@ export default function Usuarios() {
 
       {pendientes > 0 && (
         <Alert severity="info">
-          {pendientes === 1 ? 'Hay 1 cuenta' : `Hay ${pendientes} cuentas`} con las credenciales sin enviar. Después de enviarlas al correo, márquelas como enviadas.
+          {pendientes === 1 ? 'Hay 1 cuenta' : `Hay ${pendientes} cuentas`} con las credenciales sin enviar. El sistema las envía solo al crear la cuenta; si el correo falló, envíelas a mano y márquelas como enviadas.
         </Alert>
       )}
 
@@ -340,7 +340,7 @@ export default function Usuarios() {
           setCreada(cuenta)
         }}
       />
-      <DialogoClave cuenta={creada} onCerrar={() => setCreada(null)} />
+      <DialogoClave cuenta={creada} onCerrar={() => { setCreada(null); refrescar() }} />
       <DialogoEditar
         cuenta={editando}
         onCerrar={() => setEditando(null)}

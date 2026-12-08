@@ -9,7 +9,7 @@ import ContentCopyIcon from '@mui/icons-material/ContentCopyOutlined'
  * Muestra el usuario y la contraseña temporal de una cuenta recién creada. El
  * backend la entrega una sola vez; después solo queda el hash en la base.
  *
- * @param {{ usuario: string, clave_temporal: string, correo?: string }} cuenta
+ * @param {{ usuario: string, clave_temporal: string, correo?: string, envio_por_correo?: boolean }} cuenta
  */
 export default function DialogoClave({ cuenta, onCerrar }) {
   const [copiado, setCopiado] = useState(false)
@@ -27,9 +27,17 @@ export default function DialogoClave({ cuenta, onCerrar }) {
     <Dialog open={Boolean(cuenta)} onClose={onCerrar} maxWidth="xs" fullWidth>
       <DialogTitle>Cuenta creada</DialogTitle>
       <DialogContent>
-        <Alert severity="warning" sx={{ mb: 2 }}>
-          Esta contraseña solo se muestra ahora. Envíela al correo del usuario y marque las credenciales como enviadas.
-        </Alert>
+        {cuenta?.envio_por_correo ? (
+          <Alert severity="success" sx={{ mb: 2 }}>
+            Le enviamos el usuario y la contraseña temporal a {cuenta.correo}. Si el correo falla, la cuenta queda con
+            las credenciales pendientes en Usuarios. La contraseña solo se muestra ahora.
+          </Alert>
+        ) : (
+          <Alert severity="warning" sx={{ mb: 2 }}>
+            El envío de correos no está configurado en el backend. Esta contraseña solo se muestra ahora: envíela al
+            correo del usuario y marque las credenciales como enviadas.
+          </Alert>
+        )}
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <Box sx={{ flexGrow: 1, p: 2, borderRadius: 2, bgcolor: 'action.hover', fontFamily: 'monospace' }}>
             <Typography variant="body2" sx={{ fontFamily: 'inherit' }}>Usuario: {cuenta?.usuario}</Typography>

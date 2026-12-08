@@ -1,6 +1,9 @@
 // Cliente HTTP de la API. En desarrollo, Vite redirige /api al backend (vite.config.js).
 const BASE = import.meta.env.VITE_API_URL ?? '/api'
 const CLAVE_SESION = 'helpdesk.sesion'
+const RUTAS_PUBLICAS = [
+  '/auth/login', '/auth/registro', '/auth/recuperacion', '/auth/restablecimiento', '/auth/restablecimiento/validacion',
+]
 
 export class ErrorApi extends Error {
   /**
@@ -39,9 +42,9 @@ export function guardarSesion(sesion) {
 export async function api(ruta, { metodo = 'GET', cuerpo, consulta } = {}) {
   const sesion = leerSesionGuardada()
   const url = BASE + ruta + (consulta ? '?' + new URLSearchParams(consulta) : '')
-  // Login y registro no llevan token: Spring revisa el encabezado aunque la ruta sea pública,
+  // Las rutas públicas no llevan token: Spring revisa el encabezado aunque la ruta sea pública,
   // y un token vencido guardado en el navegador haría fallar el inicio de sesión
-  const publica = ruta === '/auth/login' || ruta === '/auth/registro'
+  const publica = RUTAS_PUBLICAS.includes(ruta)
 
   let respuesta
   try {

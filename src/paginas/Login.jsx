@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Link as RouterLink } from 'react-router'
+import { Link as RouterLink, useLocation } from 'react-router'
 import {
   Alert, Box, Button, Chip, IconButton, InputAdornment, Link, Stack, Typography,
 } from '@mui/material'
@@ -22,6 +22,8 @@ const USUARIOS_PRUEBA = [
 
 export default function Login() {
   const { login, aviso } = useSesion()
+  // Mensaje que deja otra pantalla, por ejemplo al cambiar la contraseña con el enlace del correo
+  const exito = useLocation().state?.mensaje
   const [verClave, setVerClave] = useState(false)
   const [errorServidor, setErrorServidor] = useState(null)
   const { control, handleSubmit, setValue, setFocus, formState: { isSubmitting } } = useForm({
@@ -56,6 +58,7 @@ export default function Login() {
           </Typography>
 
           <Stack spacing={2}>
+            {exito && !errorServidor && <Alert severity="success">{exito}</Alert>}
             {aviso && <Alert severity="info">{aviso}</Alert>}
             {errorServidor && <Alert severity="error">{errorServidor}</Alert>}
 
@@ -90,6 +93,9 @@ export default function Login() {
                 },
               }}
             />
+            <Link component={RouterLink} to="/recuperar" variant="body2" sx={{ alignSelf: 'flex-end', mt: -1 }}>
+              ¿Olvidó su contraseña?
+            </Link>
             <Button type="submit" variant="contained" size="large" loading={isSubmitting}>
               Entrar
             </Button>
