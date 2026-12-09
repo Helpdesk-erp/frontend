@@ -27,6 +27,10 @@ Con el backend corriendo en el puerto 8080, la aplicación queda en `http://loca
 
 Los usuarios de prueba y su contraseña están en el [README de base-de-datos](https://github.com/Helpdesk-erp/base-de-datos#usuarios-de-prueba). En modo desarrollo, la pantalla de login los muestra para llenarlos con un clic.
 
+## Despliegue en Vercel
+
+En Vercel no corre el proxy de Vite, así que `vercel.json` hace ese trabajo en producción. Pasa las llamadas a `/api/...` al backend desplegado en Railway (`backend-production-ee8b2537.up.railway.app`) y responde `index.html` en cualquier otra ruta, para que `/login` o `/tickets` carguen aunque se recargue la página. El navegador solo habla con el dominio de Vercel, por eso no hace falta configurar CORS en el backend. Si el backend cambia de dirección, hay que actualizarla en `vercel.json`.
+
 ## Dependencias y seguridad
 
 `pnpm-workspace.yaml` tiene `minimumReleaseAge: 1440`: pnpm solo instala versiones publicadas hace más de un día. La mayoría de los paquetes maliciosos que llegan al registro se detectan y se retiran en pocas horas, así que esa espera los deja por fuera. Por eso, si una librería sacó versión hoy, `pnpm add` instala la anterior. Es lo esperado.
